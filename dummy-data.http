@@ -1,0 +1,63 @@
+### 1. Tambah master Asrama
+POST http://localhost:3000/api/asrama
+Content-Type: application/json
+
+{
+  "id": "ASR-01",
+  "nama": "Asrama Putra A",
+  "lokasi": "Blok A Kampus",
+  "kapasitas": 120
+}
+
+### 2. Tambah master Tarif
+POST http://localhost:3000/api/tarif
+Content-Type: application/json
+
+{
+  "id": "TRF-01",
+  "nama": "R-1/2200VA",
+  "harga_per_kwh": 1444.70,
+  "keterangan": "Tarif dasar listrik hunian"
+}
+
+### 3. Tambah Bills (otomatis hitung emisi)
+POST http://localhost:3000/api/bills
+Content-Type: application/json
+
+{
+  "id": "BILL-001",
+  "asramaId": "ASR-01",
+  "tarifId": "TRF-01",
+  "kwh": 1250.5,
+  "bulan": "JAN",
+  "tahun": 2025
+}
+
+### 4. Lihat semua Asrama
+GET http://localhost:3000/api/asrama
+
+### 5. Lihat semua Tarif
+GET http://localhost:3000/api/tarif
+
+### 6. Lihat semua Bills
+GET http://localhost:3000/api/bills
+
+### 7. Validasi Bill
+POST http://localhost:3000/api/bills/validate
+Content-Type: application/json
+
+{
+  "billId": "BILL-001",
+  "status_validasi": "VALID",
+  "validator": "Admin Sustainability",
+  "catatan": "Data sudah sesuai meteran"
+}
+
+### 8. Dashboard Emisi (per Asrama, per bulan)
+GET http://localhost:3000/api/dashboard/emisi?bulan=JAN&tahun=2025
+
+### 9. Dashboard Tren Emisi (per bulan, 1 tahun)
+GET http://localhost:3000/api/dashboard/tren?tahun=2025
+
+### 10. Dashboard Log Validasi
+GET http://localhost:3000/api/dashboard/logs
